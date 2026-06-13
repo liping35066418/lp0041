@@ -1,0 +1,110 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Noto Sans SC', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    color: #3E2723;
+    background: #FFFCF3;
+    min-height: 100vh;
+  }
+
+  ::selection {
+    background: rgba(45, 90, 61, 0.15);
+    color: #254932;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #FAF5F2;
+    border-radius: 10px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #8fc4a4, #3d885e);
+    border-radius: 10px;
+    transition: background 0.2s;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #5ea57b, #2D5A3D);
+  }
+}
+
+@layer components {
+  /* Line clamp utilities - Fallback if plugin not present */
+  .line-clamp-1 {
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .line-clamp-4 {
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-forest-600 to-forest-700 text-white font-medium shadow-lg shadow-forest-600/20 hover:shadow-xl hover:shadow-forest-600/30 hover:-translate-y-0.5 transition-all disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none disabled:hover:shadow-lg;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-white border border-earthbrown-200 text-earthbrown-700 font-medium hover:bg-earthbrown-50 hover:border-earthbrown-300 transition-all;
+  }
+
+  .btn-warmorange {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-warmorange-500 to-warmorange-600 text-white font-medium shadow-lg shadow-warmorange-500/20 hover:shadow-xl hover:shadow-warmorange-500/30 hover:-translate-y-0.5 transition-all;
+  }
+
+  .input-base {
+    @apply w-full px-4 py-3 rounded-xl bg-cream-50 border border-earthbrown-100 text-earthbrown-800 placeholder-earthbrown-400 focus:outline-none focus:ring-2 focus:ring-forest-500/30 focus:border-forest-400 transition-all;
+  }
+
+  .label-base {
+    @apply block text-sm font-medium text-earthbrown-700 mb-2;
+  }
+
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
